@@ -62,6 +62,7 @@ export function SiteHeader() {
   const [theme, setTheme] = useState<Theme>("light");
   const { lang, setLang } = useI18n();
   const [langOpen, setLangOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
