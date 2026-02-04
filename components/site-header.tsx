@@ -162,31 +162,44 @@ export function SiteHeader() {
             >
               Consultation
             </Link>
+            {/* Mobile burger – always last, right-most */}
+            <button
+              type="button"
+              aria-label="Toggle navigation"
+              onClick={() => setMobileOpen((open) => !open)}
+              className="inline-flex h-8 w-8 flex-col items-center justify-center rounded-full border border-border-subtle bg-background text-xs text-muted shadow-sm transition hover:border-primary/60 hover:text-primary md:hidden"
+            >
+              <span className="block h-[2px] w-3.5 rounded bg-current" />
+              <span className="mt-[3px] block h-[2px] w-3.5 rounded bg-current" />
+              <span className="mt-[3px] block h-[2px] w-3.5 rounded bg-current" />
+            </button>
           </div>
         </div>
 
-        {/* Mobile nav pills */}
-        <nav className="flex gap-2 overflow-x-auto pb-2 text-[11px] font-medium text-muted md:hidden">
-          {navItems.map((item) => {
-            const active =
-              item.href === "/"
-                ? pathname === item.href
-                : pathname.startsWith(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`whitespace-nowrap rounded-full border px-3 py-1 transition ${
-                  active
-                    ? "border-primary/70 bg-primary-soft/70 text-primary"
-                    : "border-border-subtle bg-background/80 hover:border-primary/50 hover:text-primary"
-                }`}
-              >
-                {navLabels[lang][item.key]}
-              </Link>
-            );
-          })}
-        </nav>
+        {/* Mobile burger menu */}
+        {mobileOpen && (
+          <nav className="mt-2 flex flex-col gap-1 rounded-2xl border border-border-subtle bg-background/95 p-3 text-[13px] font-medium text-muted shadow-lg md:hidden">
+            {navItems.map((item) => {
+              const active =
+                item.href === "/"
+                  ? pathname === item.href
+                  : pathname.startsWith(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`flex items-center justify-between rounded-xl px-3 py-2 transition hover:bg-primary-soft/60 ${
+                    active ? "text-primary" : ""
+                  }`}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  <span>{navLabels[lang][item.key]}</span>
+                  {active && <span className="h-1 w-1 rounded-full bg-primary" />}
+                </Link>
+              );
+            })}
+          </nav>
+        )}
       </div>
     </header>
   );
